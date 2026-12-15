@@ -33,22 +33,22 @@ export default function Home() {
         }}
         aria-label="Chat qui devient chien en fondu enchaîné"
       >
-        {/* Chat — fond, se fond dans le chien */}
+        {/* Chat — disparaît d'abord (300ms), le chien apparaît après : jamais superposé */}
         <pre
           aria-hidden={isDog}
-          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-white transition-opacity duration-500 ease-in-out ${
-            isDog ? "opacity-0" : "opacity-100"
+          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-white transition-opacity duration-300 ease-in-out ${
+            isDog ? "opacity-0" : "opacity-100 delay-[300ms]"
           }`}
           style={{ gridArea: "1 / 1" }}
         >
           {cat}
         </pre>
 
-        {/* Chien — fondu enchaîné par-dessus le chat */}
+        {/* Chien — apparaît après le chat (délai chaîné 300ms), jamais superposé */}
         <pre
           aria-hidden={!isDog}
-          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-amber-200 transition-opacity duration-500 ease-in-out ${
-            isDog ? "opacity-100" : "opacity-0"
+          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-amber-200 transition-opacity duration-300 ease-in-out ${
+            isDog ? "opacity-100 delay-[300ms]" : "opacity-0"
           }`}
           style={{ gridArea: "1 / 1" }}
         >
