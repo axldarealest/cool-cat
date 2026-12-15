@@ -33,33 +33,33 @@ export default function Home() {
         }}
         aria-label="Chat qui devient chien en fondu enchaîné"
       >
-        {/* Chat — disparaît d'abord (300ms), le chien apparaît après : jamais superposé */}
+        {/* Chat — fond, se fond dans le chien */}
         <pre
           aria-hidden={isDog}
-          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-white transition-opacity duration-300 ease-in-out ${
-            isDog ? "opacity-0" : "opacity-100 delay-[300ms]"
+          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-white transition-opacity duration-500 ease-in-out ${
+            isDog ? "opacity-0" : "opacity-100"
           }`}
           style={{ gridArea: "1 / 1" }}
         >
           {cat}
         </pre>
 
-        {/* Chien — apparaît après le chat (délai chaîné 300ms), jamais superposé */}
+        {/* Chien — fondu enchaîné par-dessus le chat */}
         <pre
           aria-hidden={!isDog}
-          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-amber-200 transition-opacity duration-300 ease-in-out ${
-            isDog ? "opacity-100 delay-[300ms]" : "opacity-0"
+          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-amber-200 transition-opacity duration-500 ease-in-out ${
+            isDog ? "opacity-100" : "opacity-0"
           }`}
           style={{ gridArea: "1 / 1" }}
         >
           {dog}
         </pre>
-
-        {/* étiquette d'état */}
-        <span className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs tracking-widest text-white/50 uppercase">
-          {isDog ? "chien 🐶" : "chat 🐱"}
-        </span>
       </div>
+
+      {/* étiquette d'état — en flux, plus de superposition avec la phrase du dessous */}
+      <span className="pointer-events-none font-mono text-xs tracking-widest text-white/50 uppercase">
+        {isDog ? "chien 🐶" : "chat 🐱"}
+      </span>
 
       <p className="font-mono text-sm text-white/40">
         survole-moi / clique-moi — je deviens un chien en fondu enchaîné
