@@ -10,11 +10,10 @@ export default function Home() {
 \\_^_/
 `;
 
-  const dog = `|\\___/|
-| oo oo |
-|   ^   |
-| \\___/ |
- \\_____/
+  const dog = `|\\/  \\/|
+| o  o |
+ \\  __/
+  \\___/
 `;
 
   const toggle = () => setIsDog((v) => !v);
@@ -36,7 +35,7 @@ export default function Home() {
         {/* Chat — fond, se fond dans le chien */}
         <pre
           aria-hidden={isDog}
-          className={`text-white font-mono text-center text-2xl leading-snug transition-opacity duration-700 ease-in-out ${
+          className={`text-white font-mono text-center text-2xl leading-snug transition-opacity duration-500 ease-in-out ${
             isDog ? "opacity-0" : "opacity-100"
           }`}
           style={{ gridArea: "1 / 1" }}
@@ -47,7 +46,7 @@ export default function Home() {
         {/* Chien — fondu enchaîné par-dessus le chat */}
         <pre
           aria-hidden={!isDog}
-          className={`text-amber-200 font-mono text-center text-2xl leading-snug transition-opacity duration-700 ease-in-out ${
+          className={`text-amber-200 font-mono text-center text-2xl leading-snug transition-opacity duration-500 ease-in-out ${
             isDog ? "opacity-100" : "opacity-0"
           }`}
           style={{ gridArea: "1 / 1" }}
