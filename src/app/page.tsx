@@ -3,32 +3,67 @@
 import { useState } from "react";
 
 export default function Home() {
-  const [hover, setHover] = useState(false);
+  const [isDog, setIsDog] = useState(false);
 
-  const catNormal = `
-|\\---/|
+  const cat = `|\\---/|
 | o_o |
 \\_^_/
 `;
 
-  const catSad = `
-   /\\_/\\  (
-   ( ^.^ ) _)
-   \\"/  (
-( | | )
-(__d b__)
+  const dog = `|\\___/|
+| oo oo |
+|   ^   |
+| \\___/ |
+ \\_____/
 `;
 
+  const toggle = () => setIsDog((v) => !v);
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-black">
-      <pre
-        className="text-white font-mono text-center cursor-pointer select-none"
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        aria-label="Chat ASCII animé"
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-black">
+      <div
+        className="relative grid cursor-pointer place-items-center select-none"
+        onMouseEnter={() => setIsDog(true)}
+        onMouseLeave={() => setIsDog(false)}
+        onClick={toggle}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") toggle();
+        }}
+        aria-label="Chat qui devient chien en fondu enchaîné"
       >
-        {hover ? catSad : catNormal}
-      </pre>
+        {/* Chat — fond, se fond dans le chien */}
+        <pre
+          aria-hidden={isDog}
+          className={`text-white font-mono text-center text-2xl leading-snug transition-opacity duration-700 ease-in-out ${
+            isDog ? "opacity-0" : "opacity-100"
+          }`}
+          style={{ gridArea: "1 / 1" }}
+        >
+          {cat}
+        </pre>
+
+        {/* Chien — fondu enchaîné par-dessus le chat */}
+        <pre
+          aria-hidden={!isDog}
+          className={`text-amber-200 font-mono text-center text-2xl leading-snug transition-opacity duration-700 ease-in-out ${
+            isDog ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ gridArea: "1 / 1" }}
+        >
+          {dog}
+        </pre>
+
+        {/* étiquette d'état */}
+        <span className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs tracking-widest text-white/50 uppercase">
+          {isDog ? "chien 🐶" : "chat 🐱"}
+        </span>
+      </div>
+
+      <p className="font-mono text-sm text-white/40">
+        survole-moi / clique-moi — je deviens un chien en fondu enchaîné
+      </p>
     </main>
   );
 }
