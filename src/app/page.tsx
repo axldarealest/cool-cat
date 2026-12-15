@@ -21,7 +21,8 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-black">
       <div
-        className="relative grid cursor-pointer place-items-center select-none"
+        className="relative grid cursor-pointer select-none"
+        style={{ width: "8ch" }}
         onMouseEnter={() => setIsDog(true)}
         onMouseLeave={() => setIsDog(false)}
         onClick={toggle}
@@ -35,7 +36,7 @@ export default function Home() {
         {/* Chat — fond, se fond dans le chien */}
         <pre
           aria-hidden={isDog}
-          className={`text-white font-mono text-center text-2xl leading-snug transition-opacity duration-500 ease-in-out ${
+          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-white transition-opacity duration-500 ease-in-out ${
             isDog ? "opacity-0" : "opacity-100"
           }`}
           style={{ gridArea: "1 / 1" }}
@@ -46,7 +47,7 @@ export default function Home() {
         {/* Chien — fondu enchaîné par-dessus le chat */}
         <pre
           aria-hidden={!isDog}
-          className={`text-amber-200 font-mono text-center text-2xl leading-snug transition-opacity duration-500 ease-in-out ${
+          className={`whitespace-pre font-mono text-left text-2xl leading-snug text-amber-200 transition-opacity duration-500 ease-in-out ${
             isDog ? "opacity-100" : "opacity-0"
           }`}
           style={{ gridArea: "1 / 1" }}
