@@ -1,19 +1,19 @@
-# 🐱 Cool Cat - Le Chat ASCII Animé
+# 🐱➡️🐶 Cool Cat - Le Chat ASCII Animé
 
 Salut ! 👋 Bienvenue sur **Cool Cat**, le site web le plus mignon du monde (ou presque) !
 
 ## Qu'est-ce que c'est ?
 
-Un chat ASCII art qui devient **cool** quand tu passes ta souris dessus. Oui, c'est tout. Et c'est génial ! 😸
+Un chat ASCII art qui devient un **chien** en fondu enchaîné quand tu passes ta souris dessus (ou que tu cliques). Oui, c'est tout. Et c'est génial ! 😸🐶
 
-- **Normal** : `|\---/|` avec des yeux `o_o`
-- **Cool** : Le chat qui fume sa clope tranquillement 🚬
+- **Au repos** : `|\---/|` avec des yeux `o_o` 🐱
+- **Au survol** : fondu enchaîné (crossfade 700ms) vers le chien `|\___/|` 🐶
 
 ## 🚀 Voir le chat en action
 
 Va voir le chat live : [https://cool-p5bvdg8no-axldarealests-projects.vercel.app](https://cool-p5bvdg8no-axldarealests-projects.vercel.app)
 
-Passe ta souris dessus et regarde-le devenir cool ! 🚬🐱
+Passe ta souris dessus (ou clique) et regarde-le devenir un chien en fondu enchaîné ! 🐶✨
 
 ## 🛠️ Tech Stack
 
@@ -41,8 +41,8 @@ Puis va sur [http://localhost:3000](http://localhost:3000) et amuse-toi avec le 
 
 ## 🎯 Fonctionnalités
 
-- ✅ Chat ASCII art
-- ✅ Animation au survol (devient cool)
+- ✅ Chat ASCII art 🐱
+- ✅ Chien ASCII art en fondu enchaîné au survol/clic 🐶 (crossfade 700ms)
 - ✅ Responsive design
 - ✅ Déployé sur Vercel
 - ✅ Code propre et maintenable
@@ -63,6 +63,6 @@ MIT - Fais ce que tu veux avec ce code !
 
 ---
 
-**PS** : Le chat fume, mais ne l'imite pas ! 🚬😅
+**PS** : Le chien aboie, mais ne l'imite pas ! 🐶😅
 
-**PPS** : Merci à tous les chats du monde qui nous inspirent quotidiennement. 🐱✨
+**PPS** : Merci à tous les chiens (et chats) du monde qui nous inspirent quotidiennement. 🐶✨
